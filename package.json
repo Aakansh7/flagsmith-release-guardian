@@ -1,0 +1,36 @@
+{
+  "name": "flagsmith-release-guardian",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Integrated Flagsmith Hackathon project: ExperimentLab, FlagPilot, DevKit, and Release Guardian Skill",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test:validation": "tsx scripts/test-flagpilot-validation.ts",
+    "test:webhook": "tsx scripts/test-devkit-webhook.ts",
+    "test:scanner": "tsx scripts/test-stale-scanner.ts",
+    "test:console": "tsx scripts/test-console-accuracy.ts",
+    "test:skill": "tsx scripts/test-skill-compliance.ts",
+    "console": "tsx apps/console/src/server.ts",
+    "devkit:doctor": "tsx packages/devkit/src/cli.ts doctor",
+    "devkit:scan": "tsx packages/devkit/src/cli.ts scan",
+    "flagpilot": "tsx packages/flag-pilot/src/cli.ts",
+    "flagsmith:up": "docker compose -f infra/flagsmith/docker-compose.yml up -d",
+    "flagsmith:down": "docker compose -f infra/flagsmith/docker-compose.yml down",
+    "flagsmith:logs": "docker compose -f infra/flagsmith/docker-compose.yml logs -f --tail=100"
+  },
+  "dependencies": {
+    "@flagsmith/nodejs": "^9.5.0",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

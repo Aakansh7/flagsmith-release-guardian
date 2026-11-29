@@ -1,0 +1,24 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "paths": {
+      "@release-guardian/shared": ["./packages/shared/src/index.ts"],
+      "@release-guardian/experiment-lab": ["./apps/experiment-lab/src/index.ts"],
+      "@release-guardian/devkit": ["./packages/devkit/src/index.ts"],
+      "@release-guardian/flag-pilot": ["./packages/flag-pilot/src/index.ts"]
+    },
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true
+  },
+  "include": [
+    "apps/**/*.ts",
+    "packages/**/*.ts",
+    "scripts/**/*.ts"
+  ]
+}
