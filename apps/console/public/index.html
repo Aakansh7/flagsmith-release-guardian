@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flagsmith Release Guardian</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div id="sidebar-backdrop" class="sidebar-backdrop" role="button" tabindex="-1" aria-label="Close navigation"></div>
+    <div class="app-shell">
+      <!-- Persistent Left Sidebar (240px) -->
+      <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+        <div class="sidebar-top">
+          <div class="brand-row">
+            <div class="brand-icon" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2">
+                <path d="M12 2l7 4v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z" />
+                <path d="M9 12l2 2 4-4" stroke="#fff" />
+              </svg>
+            </div>
+            <div class="brand-text">
+              <div class="brand-name">Flagsmith</div>
+              <div class="brand-sub">Release Guardian</div>
+            </div>
+          </div>
+
+          <div class="scope-card scope-card-top" title="Fixed project scope configured in .env (FLAGSMITH_PROJECT_ID)">
+            <span class="scope-label">Project Scope (Fixed)</span>
+            <span class="scope-value" id="sidebar-project-scope">Project #1 · Release Guardian</span>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Main navigation">
+          <div class="nav-group">
+            <div class="nav-group-label">CORE WORKFLOW</div>
+            <button class="nav-link active" data-page="overview">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+              <span>Overview</span>
+            </button>
+            <button class="nav-link" data-page="experiments">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 3h6M10 3v6l-5.2 8.7A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-3.3L14 9V3"/></svg>
+              <span>Experiments</span>
+              <span class="nav-k">T1</span>
+            </button>
+            <button class="nav-link" data-page="release-agent">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2a7 7 0 0 1 7 7c0 2.7-1.5 5-3.8 6.2L15 19H9l-.2-3.8A7 7 0 0 1 12 2z"/><path d="M9 22h6"/></svg>
+              <span>Release Agent</span>
+              <span class="nav-k">T2</span>
+            </button>
+          </div>
+
+          <div class="nav-group">
+            <div class="nav-group-label">GOVERNANCE</div>
+            <button class="nav-link" data-page="release-history">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <span>Release History</span>
+            </button>
+          </div>
+
+          <div class="nav-group">
+            <div class="nav-group-label">DEVELOPER TOOLS <span class="nav-k-inline">T3</span></div>
+            <button class="nav-link nav-link-sub" data-page="diagnostics">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              <span>Health</span>
+            </button>
+            <button class="nav-link nav-link-sub" data-page="flag-scanner">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+              <span>Flag Scanner</span>
+            </button>
+            <button class="nav-link nav-link-sub" data-page="audit-logs">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+              <span>Audit</span>
+            </button>
+          </div>
+
+          <div class="nav-group">
+            <div class="nav-group-label">AGENT PORTABILITY</div>
+            <button class="nav-link" data-page="agent-skill">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+              <span>Agent Skill</span>
+              <span class="nav-k">T4</span>
+            </button>
+          </div>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="scope-card" title="All writes are restricted to Development; Production is permanently read-only">
+            <span class="scope-label">Environment Scope (Locked)</span>
+            <div class="scope-row">
+              <span class="dot dot-accent"></span>
+              <span>Development (Writable w/ Approval)</span>
+            </div>
+            <div class="scope-row muted">
+              <span class="dot dot-success"></span>
+              <span>Production (Read-Only Locked)</span>
+            </div>
+          </div>
+          <div class="sidebar-status-row">
+            <span id="sidebar-conn-indicator" class="conn-indicator">
+              <span class="dot dot-muted"></span>
+              <span>Checking…</span>
+            </span>
+            <span class="version-label mono">v3.1</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Column -->
+      <div class="main-column">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button id="btn-sidebar-toggle" class="icon-btn mobile-only" aria-label="Open navigation">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+              <span class="crumb-root">Release Guardian</span>
+              <span class="crumb-sep">/</span>
+              <span id="topbar-page-name" class="crumb-current">Overview</span>
+            </nav>
+          </div>
+          <div class="topbar-right">
+            <span id="topbar-conn-chip" class="chip" title="Self-hosted Flagsmith health status">
+              <span class="dot dot-muted"></span>
+              <span>Connecting…</span>
+            </span>
+            <span id="topbar-ai-chip" class="chip" title="FlagPilot AI provider status">
+              <span class="dot dot-warning"></span>
+              <span>AI: Checking…</span>
+            </span>
+            <span class="chip" title="All writes are restricted to Development; Production is permanently read-only">
+              <span class="dot dot-success"></span>
+              <span>Dev Only · Prod Read-Only Locked</span>
+            </span>
+            <button id="btn-global-refresh" class="btn btn-ghost btn-sm" title="Refresh live data from Flagsmith">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+              <span>Refresh</span>
+            </button>
+          </div>
+        </header>
+
+        <div id="toast-region" class="toast-region" aria-live="polite"></div>
+
+        <main class="page-container">
+          <!-- 1. OVERVIEW -->
+          <section id="page-overview" class="page active">
+            <div class="page-header">
+              <div>
+                <h1 class="page-title">Release Overview</h1>
+                <p class="page-subtitle">Experiment with feature flags, evaluate Bayesian &amp; error evidence, and release winning variants in Development after explicit human approval.</p>
+              </div>
+              <button class="btn btn-primary btn-sm" id="btn-ov-analyze">Analyze Release</button>
+            </div>
+
+            <!-- 4-Stage Workflow Pipeline (10-second comprehension) -->
+            <div class="pipeline-strip" id="ov-pipeline-strip">
+              <div class="pipeline-step">
+                <div class="pipeline-head"><span class="cell-label">1. Experiment</span><span class="pipeline-arrow">→</span></div>
+                <div class="cell-value">Loading…</div>
+                <div class="muted">Checking Flagsmith…</div>
+              </div>
+              <div class="pipeline-step">
+                <div class="pipeline-head"><span class="cell-label">2. Warehouse Evidence</span><span class="pipeline-arrow">→</span></div>
+                <div class="cell-value">—</div>
+                <div class="muted">Checking metrics…</div>
+              </div>
+              <div class="pipeline-step">
+                <div class="pipeline-head"><span class="cell-label">3. Human Gate</span><span class="pipeline-arrow">→</span></div>
+                <div class="cell-value">—</div>
+                <div class="muted">Awaiting analysis</div>
+              </div>
+              <div class="pipeline-step">
+                <div class="pipeline-head"><span class="cell-label">4. Safety &amp; Cleanup</span></div>
+                <div class="cell-value">Production Locked</div>
+                <div class="muted">Pending scan</div>
+              </div>
+            </div>
+
+            <!-- Primary Result-First Split: Experiment Outcome Hero + Quiet Secondary Summary -->
+            <div class="grid-2-asym mt-16">
+              <section class="surface-card hero-result-card" id="ov-hero-card">
+                <div class="card-head">
+                  <div>
+                    <div id="ov-hero-eyebrow" class="scope-label">EXPERIMENT #7 · DEVELOPMENT WAREHOUSE</div>
+                    <h2 class="card-title mt-8">Observed Checkout Conversion Result</h2>
+                  </div>
+                  <div class="btn-group">
+                    <span id="ov-hero-status-pill" class="pill pill-accent">COMPLETED</span>
+                    <button class="btn btn-ghost btn-sm" data-nav="experiments">Inspect Lab →</button>
+                  </div>
+                </div>
+
+                <div class="hero-comparison-block">
+                  <div class="hero-metric-row">
+                    <div class="hero-big-metric">
+                      <span id="ov-hero-rate" class="hero-big-val mono">—</span>
+                      <span class="hero-big-label"><code>express_one_click</code> <span id="ov-hero-expr-frac" class="mono muted">(—)</span></span>
+                    </div>
+                    <span id="ov-hero-obs-pill" class="pill pill-accent">Higher observed conversion</span>
+                  </div>
+
+                  <div class="hero-baseline-row">
+                    <span class="muted">Baseline <code>control</code>:</span>
+                    <strong id="ov-hero-ctrl-rate" class="mono">—</strong>
+                    <span id="ov-hero-ctrl-frac" class="muted mono">(—)</span>
+                  </div>
+                </div>
+
+                <div id="ov-chart-conversion" class="chart-area mt-16"></div>
+
+                <div class="hero-disclosures mt-16">
+                  <div id="ov-hero-combined" class="muted mono">Loading Development warehouse totals…</div>
+                  <div id="ov-bayesian-summary" class="muted">Loading statistical note…</div>
+                </div>
+              </section>
+
+              <aside class="ov-secondary-col">
+                <div class="ov-secondary-head">
+                  <h2 class="card-title">Warehouse &amp; Safety Summary</h2>
+                  <p class="card-desc">Development-only scope · Logs collapsed below</p>
+                </div>
+
+                <div class="summary-grid-2">
+                  <div class="metric-card-compact">
+                    <div class="metric-label">Active Experiments</div>
+                    <div id="m-active-exps" class="metric-val mono">—</div>
+                    <div id="m-active-exps-sub" class="metric-meta">Flagsmith Development</div>
+                  </div>
+                  <div class="metric-card-compact">
+                    <div class="metric-label">Total Warehouse Exposures</div>
+                    <div id="m-sim-exposures" class="metric-val mono">—</div>
+                    <div id="m-sim-exposures-sub" class="metric-meta">Combined Flagsmith warehouse</div>
+                  </div>
+                  <div class="metric-card-compact">
+                    <div class="metric-label">Total Warehouse Conversions</div>
+                    <div id="m-sim-conversions" class="metric-val mono">—</div>
+                    <div id="m-sim-conv-sub" class="metric-meta">checkout_completed (real + sim)</div>
+                  </div>
+                  <div class="metric-card-compact">
+                    <div class="metric-label">Guardrails &amp; Approvals</div>
+                    <div id="m-guardrail-summary" class="metric-val mono">—</div>
+                    <div id="m-guardrail-sub" class="metric-meta">Errors · Pending · Flags</div>
+                  </div>
+                </div>
+
+                <details class="secondary-details mt-16">
+                  <summary class="details-summary">
+                    <span>Recent Governance &amp; Audit Activity</span>
+                    <span id="ov-activity-count" class="muted mono">0 events</span>
+                  </summary>
+                  <div id="ov-activity-timeline" class="timeline-list mt-12">
+                    <div class="empty-box">Loading activity…</div>
+                  </div>
+                  <div class="mt-8">
+                    <button class="btn btn-ghost btn-sm" data-nav="audit-logs">Open Full Audit View →</button>
+                  </div>
+                </details>
+              </aside>
+            </div>
+          </section>
+
+          <!-- 2. EXPERIMENTS (TRACK 1) -->
+          <section id="page-experiments" class="page">
+            <div class="page-header">
+              <div>
+                <h1 class="page-title">Experiments</h1>
+                <p id="exp-hypothesis-subtitle" class="page-subtitle">Evaluate <code>checkout_experience</code> across real customers and tagged synthetic sessions against Flagsmith's local PostgreSQL warehouse.</p>
+              </div>
+              <div class="btn-group">
+                <button id="btn-exp-analyze" class="btn btn-primary btn-sm" data-nav="release-agent">Analyze in Release Agent →</button>
+                <button id="btn-refresh-results" class="btn btn-secondary btn-sm">Refresh Results</button>
+                <button id="btn-fresh-experiment" class="btn btn-ghost btn-sm" title="Completes any active run and starts a clean Development experiment" hidden>Start Clean Experiment</button>
+              </div>
+            </div>
+
+            <!-- Experiment Status Strip -->
+            <div class="status-strip" id="exp-overview-strip">
+              <div class="status-cell">
+                <span class="cell-label">Experiment</span>
+                <span id="exp-name-val" class="cell-value">Loading…</span>
+              </div>
+              <div class="status-cell">
+                <span class="cell-label">Feature Flag</span>
+                <span id="exp-flag-val" class="cell-value mono">checkout_experience</span>
+              </div>
+              <div class="status-cell">
+                <span class="cell-label">Status &amp; Environment</span>
+                <span id="exp-status-val" class="cell-value">—</span>
+              </div>
+              <div class="status-cell">
+                <span class="cell-label">Live Allocation &amp; Start</span>
+                <span id="exp-alloc-val" class="cell-value">—</span>
+              </div>
+            </div>
+
+            <div id="exp-lifecycle-banner" class="lifecycle-banner mt-12" hidden>
+              <div class="lifecycle-copy">
+                <strong id="exp-lifecycle-title">Experiment Status</strong>
+                <p id="exp-lifecycle-detail" class="muted"></p>
+              </div>
+              <div class="btn-group">
+                <button class="btn btn-secondary btn-sm" data-nav="release-agent">Analyze in Release Agent →</button>
+                <button id="btn-banner-fresh-experiment" class="btn btn-primary btn-sm">Start Clean Experiment</button>
+              </div>
+            </div>
+
+            <!-- Warehouse Analytics & Guardrails (Results first for Experiment #7 clarity) -->
+            <div class="grid-3 mt-16">
+              <section class="surface-card">
+                <div class="card-head">
+                  <div>
+                    <h2 class="card-title">Conversion Comparison</h2>
+                    <p class="card-desc">Control vs Express One Click (Development Warehouse)</p>
+                  </div>
+                </div>
+                <div id="chart-conversion" class="chart-area"></div>
+              </section>
+
+              <section class="surface-card">
+                <div class="card-head">
+                  <div>
+                    <h2 class="card-title">Traffic Attribution</h2>
+                    <p class="card-desc">Combined warehouse vs. this console session</p>
+                  </div>
+                </div>
+                <div id="chart-traffic" class="chart-area"></div>
+              </section>
+
+              <section class="surface-card">
+                <div class="card-head">
+                  <div>
+                    <h2 class="card-title">Bayesian Interpretation</h2>
+                    <p class="card-desc">Flagsmith PostgreSQL warehouse engine</p>
+                  </div>
+                </div>
+                <div id="bayesian-results" class="chart-area">
+                  <div class="empty-box">Loading Bayesian inference…</div>
+                </div>
+              </section>
+            </div>
+
+            <!-- Interactive Lab: Real User Storefront vs Simulated Traffic -->
+            <div class="grid-2 mt-16">
+              <section class="surface-card">
+                <div class="card-head">
+                  <div>
+                    <div class="label-row">
+                      <span class="pill pill-success">Real User Traffic</span>
+                      <span class="muted mono">tag: real_user · Development SDK</span>
+                    </div>
+                    <h2 class="card-title">FlagMart Checkout</h2>
+                    <p class="card-desc">Evaluates <code>checkout_experience</code> per customer and tracks real conversions. Simulated storefront—no real payment details requested.</p>
+                  </div>
+                </div>
+
+                <div class="storefront-grid">
+                  <div class="cart-panel">
+                    <div class="cart-header">
+                      <span class="cart-title">Shopping Cart</span>
+                      <span class="muted mono">#FM-2048</span>
+                    </div>
+                    <div class="cart-items">
+                      <div class="cart-item">
+                        <div class="item-thumb" aria-hidden="true">
+                          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="1.6"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>
+                        </div>
+                        <div class="item-info">
+                          <div class="item-name">Keychron K2 Mechanical Keyboard</div>
+                          <div class="item-meta">Qty 1 · Tactile Brown</div>
+                        </div>
+                        <div class="item-price mono">$59.00</div>
+                      </div>
+                      <div class="cart-item">
+                        <div class="item-thumb" aria-hidden="true">
+                          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="1.6"><path d="M7 7h10v6a5 5 0 0 1-10 0V7z"/><path d="M9 3v4M15 3v4M12 18v4"/></svg>
+                        </div>
+                        <div class="item-info">
+                          <div class="item-name">Coiled USB-C Aviator Cable</div>
+                          <div class="item-meta">Qty 1 · Matte Slate</div>
+                        </div>
+                        <div class="item-price mono">$15.00</div>
+                      </div>
+                    </div>
+                    <div class="cart-totals">
+                      <div class="tot-row"><span>Subtotal</span><span class="mono">$74.00</span></div>
+                      <div class="tot-row"><span>Shipping</span><span id="order-shipping" class="mono">$5.00</span></div>
+                      <div class="tot-row tot-final"><span>Total</span><strong id="order-total-amount" class="mono">$79.00</strong></div>
+                    </div>
+                  </div>
+
+                  <div class="checkout-action-panel">
+                    <label class="field-label" for="real-user-id">Customer Identifier</label>
+                    <div class="input-row">
+                      <input id="real-user-id" class="input mono" type="text" value="alice_real_01" placeholder="e.g. alice_real_01" />
+                      <button id="btn-evaluate-user" class="btn btn-primary btn-sm">Load Checkout</button>
+                      <button id="btn-random-user" class="btn btn-secondary btn-sm">New User</button>
+                    </div>
+
+                    <div id="checkout-preview" class="checkout-stage mt-12">
+                      <div class="empty-box">Click <strong>Load Checkout</strong> to evaluate <code>checkout_experience</code> for this customer.</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mini-kpi-row mt-12">
+                  <div class="mini-kpi"><span>Real Exposures</span><strong id="real-exposures" class="mono">0</strong></div>
+                  <div class="mini-kpi"><span>Real Conversions</span><strong id="real-conversions" class="mono">0</strong></div>
+                  <div class="mini-kpi"><span>Real Errors</span><strong id="real-errors" class="mono">0</strong></div>
+                </div>
+              </section>
+
+              <section class="surface-card">
+                <div class="card-head">
+                  <div>
+                    <div class="label-row">
+                      <span class="pill pill-warning">Simulated Traffic</span>
+                      <span class="muted mono">tag: simulated · Fault Injection</span>
+                    </div>
+                    <h2 class="card-title">Traffic Simulator &amp; Event Stream</h2>
+                    <p class="card-desc">Synthetic sessions are tagged <code>simulated</code> locally and separated from real user counters (Flagsmith warehouse aggregates both).</p>
+                  </div>
+                </div>
+
+                <div class="sim-controls-box">
+                  <div class="btn-group">
+                    <button id="btn-simulate-40" class="btn btn-primary btn-sm">Simulate 100 Sessions</button>
+                    <button id="btn-sim-refresh" class="btn btn-secondary btn-sm">Refresh Bayesian Results</button>
+                  </div>
+                  <div id="sim-status-notice" class="sim-status-notice muted" hidden></div>
+                  <label class="checkbox-row">
+                    <input id="toggle-regression" type="checkbox" />
+                    <span>Simulate Express Checkout Error Spike</span>
+                  </label>
+                </div>
+
+                <div class="mini-kpi-row mt-12">
+                  <div class="mini-kpi"><span>Sim Exposures</span><strong id="sim-exposures" class="mono">0</strong></div>
+                  <div class="mini-kpi"><span>Sim Conversions</span><strong id="sim-conversions" class="mono">0</strong></div>
+                  <div class="mini-kpi"><span>Sim Errors</span><strong id="sim-errors" class="mono">0</strong></div>
+                </div>
+
+                <div class="collapsible-head mt-16">
+                  <div class="sub-section-title" style="margin:0">Live Session Event Stream</div>
+                  <button id="btn-toggle-event-log" class="btn btn-ghost btn-sm" type="button" aria-expanded="false" aria-controls="event-log-wrap">Show Stream (0)</button>
+                </div>
+                <div id="event-log-wrap" class="table-wrap compact-scroll mt-8" hidden>
+                  <table class="data-table compact-table">
+                    <thead>
+                      <tr>
+                        <th>Source</th>
+                        <th>Identity</th>
+                        <th>Variant</th>
+                        <th>Event</th>
+                        <th>Value</th>
+                        <th>Time</th>
+                      </tr>
+                    </thead>
+                    <tbody id="event-log">
+                      <tr><td colspan="6" class="empty-td">No events recorded in this console session yet.</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            </div>
+
+            <div class="grid-2 mt-16">
+              <section class="surface-card">
+                <div class="card-head">
+                  <div>
+                    <h2 class="card-title">Warehouse Bucket Performance</h2>
+                    <p class="card-desc">Latest hourly exposure &amp; conversion bucket from Flagsmith</p>
+                  </div>
+                </div>
+                <div id="chart-timeseries" class="chart-area"></div>
+              </section>
+
+              <section class="surface-card">
+                <div class="card-head">
+                  <div>
+                    <h2 class="card-title">Error &amp; Regression Guardrail</h2>
+                    <p class="card-desc">Real vs. simulated checkout error rates in this session</p>
+                  </div>
+                </div>
+                <div id="chart-errors" class="chart-area"></div>
+              </section>
+            </div>
+          </section>
+
+          <!-- 3. RELEASE AGENT (TRACK 2) -->
+          <section id="page-release-agent" class="page">
+            <div class="page-header">
+              <div>
+                <h1 class="page-title">Release Agent</h1>
+                <p class="page-subtitle">Evidence-gated release decision engine. Evaluates all seven rollout gates, previews exact commands, and enforces explicit human approval for Development.</p>
+              </div>
+              <button id="btn-pilot-analyze" class="btn btn-primary">Analyze Experiment</button>
+            </div>
+
+            <div class="status-strip">
+              <div class="status-cell">
+                <span class="cell-label">Flagsmith API</span>
+                <span id="pilot-flagsmith-status" class="cell-value">Checking…</span>
+              </div>
+              <div class="status-cell">
+                <span class="cell-label">AI Provider</span>
+                <span id="pilot-ai-status" class="cell-value">Checking…</span>
+              </div>
+              <div class="status-cell">
+                <span class="cell-label">Rollout Thresholds</span>
+                <span class="cell-value">30+ / arm · &ge; 90% Win · 0 Errors</span>
+              </div>
+              <div class="status-cell">
+                <span class="cell-label">Mutation Boundary</span>
+                <span class="cell-value">Development Only · Prod Locked</span>
+              </div>
+            </div>
+
+            <div id="pilot-proposals" class="stack mt-16">
+              <div class="surface-card empty-box">
+                Click <strong>Analyze Experiment</strong> to inspect Flagsmith warehouse results, CLI flag state, and all seven rollout gates. No mutation executes without explicit human confirmation.
+              </div>
+            </div>
+          </section>
+
+          <!-- 4. RELEASE HISTORY -->
+          <section id="page-release-history" class="page">
+            <div class="page-header">
+              <div>
+                <h1 class="page-title">Release History</h1>
+                <p class="page-subtitle">Governance ledger of FlagPilot recommendations, human decisions, and post-execution CLI/eval verification results.</p>
+              </div>
+              <button id="btn-history-refresh" class="btn btn-secondary btn-sm">Refresh History</button>
+            </div>
+
+            <section class="surface-card">
+              <div class="ledger-summary-bar" id="history-summary-bar">
+                <div class="ledger-stat"><span>Total Decisions</span><strong id="hist-total-count">0</strong></div>
+                <div class="ledger-stat"><span>Approved Rollouts</span><strong id="hist-approved-count">0</strong></div>
+                <div class="ledger-stat"><span>Read-Only / Held</span><strong id="hist-held-count">0</strong></div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Recommendation</th>
+                      <th>Decision</th>
+                      <th>Reasoning Source</th>
+                      <th>Execution &amp; Post-Eval Verification</th>
+                      <th>Environment / Feature</th>
+                      <th>Timestamp</th>
+                    </tr>
+                  </thead>
+                  <tbody id="release-history-body">
+                    <tr><td colspan="6" class="empty-td">Loading release history…</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </section>
+
+          <!-- 5. DEVELOPER TOOLS -> HEALTH (DEVKIT) -->
+          <section id="page-diagnostics" class="page">
+            <div class="page-header">
+              <div>
+                <h1 class="page-title">Developer Tools · Health</h1>
+                <p class="page-subtitle">Self-hosted Flagsmith infrastructure, Go v2 CLI authentication, PostgreSQL warehouse connectivity, and safety checks.</p>
+              </div>
+              <div class="btn-group">
+                <span id="doctor-overall-pill" class="pill pill-neutral">—</span>
+                <button id="btn-run-doctor" class="btn btn-primary btn-sm">Run Diagnostics</button>
+              </div>
+            </div>
+
+            <section class="surface-card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Infrastructure &amp; Safety Checks</h2>
+                  <p id="doctor-checked-at" class="card-desc">Running initial diagnostic checks…</p>
+                </div>
+                <span id="doctor-infra-count" class="muted mono">—</span>
+              </div>
+              <div id="devkit-doctor-list" class="diag-list mt-12">
+                <div class="empty-box">Loading diagnostics…</div>
+              </div>
+
+              <div class="flat-section-divider">
+                <div class="sub-section-title">Feature Flag &amp; Experiment Lifecycle State</div>
+                <div id="devkit-experiment-health" class="diag-list">
+                  <div class="empty-box">Checking experiment readiness…</div>
+                </div>
+              </div>
+            </section>
+
+            <div class="flat-section-divider">
+              <div class="sub-section-title">Integrated Platform Architecture</div>
+              <div class="track-grid">
+                <div class="track-cell">
+                  <strong>Track 1 · ExperimentLab</strong>
+                  <div class="muted">FlagMart Checkout storefront using <code>@flagsmith/nodejs</code> <code>getExperimentFlag()</code> and <code>trackEvent()</code> against the local PostgreSQL warehouse.</div>
+                </div>
+                <div class="track-cell">
+                  <strong>Track 2 · FlagPilot</strong>
+                  <div class="muted">Evidence-gated release advisor (7 rollout gates, optional Gemini copy refinement, deterministic fallback) with human approval and post-execution CLI verification.</div>
+                </div>
+                <div class="track-cell">
+                  <strong>Track 3 · DevKit</strong>
+                  <div class="muted">Infrastructure Health Doctor, conservative Stale-Flag Scanner across <code>apps/</code>, <code>packages/</code> &amp; <code>scripts/</code>, and HMAC-capable Audit Webhook Sink.</div>
+                </div>
+                <div class="track-cell">
+                  <strong>Track 4 · Agent Skill</strong>
+                  <div class="muted">Portable <code>agentskills.io</code> manifest under <code>skills/flagsmith-release-guardian</code> for safe Development experimentation and immutable Production enforcement.</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 6. DEVELOPER TOOLS -> FLAG SCANNER (DEVKIT) -->
+          <section id="page-flag-scanner" class="page">
+            <div class="page-header">
+              <div>
+                <h1 class="page-title">Developer Tools · Flag Scanner</h1>
+                <p class="page-subtitle">Scans <code>apps/</code>, <code>packages/</code>, and <code>scripts/</code> and cross-references live Development flags, experiments, and read-only Production dependencies.</p>
+              </div>
+              <button id="btn-run-scan" class="btn btn-primary btn-sm">Scan Feature Flags</button>
+            </div>
+
+            <div class="status-strip" id="scan-status-strip">
+              <div class="status-cell"><span class="cell-label">Scanned Roots</span><span id="scan-roots-val" class="cell-value mono">—</span></div>
+              <div class="status-cell"><span class="cell-label">Files Scanned</span><span id="scan-files-val" class="cell-value mono">—</span></div>
+              <div class="status-cell"><span class="cell-label">Production Lookup</span><span id="scan-prod-status-val" class="cell-value">—</span></div>
+              <div class="status-cell"><span class="cell-label">Dynamic SDK Calls</span><span id="scan-dynamic-val" class="cell-value mono">—</span></div>
+            </div>
+
+            <section class="surface-card mt-16">
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Feature Flag</th>
+                      <th>Classification</th>
+                      <th>Code References</th>
+                      <th>Experiment</th>
+                      <th>Dev &amp; Prod Dependency</th>
+                      <th>Cleanup Policy &amp; Recommendation</th>
+                    </tr>
+                  </thead>
+                  <tbody id="devkit-scan-table">
+                    <tr><td colspan="6" class="empty-td">Scanning repository…</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <div class="flat-section-divider">
+              <div class="sub-section-title">Scanner Scope &amp; Conservative Guardrails</div>
+              <p class="muted"><code>CANDIDATE_CLEANUP</code> never triggers automatic deletion and is disallowed if any code ref, dynamic call, active experiment, or Production dependency exists.</p>
+              <ul id="scan-limitations-list" class="doc-bullets mt-8">
+                <li class="muted">Loading scanner limitations…</li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- 7. DEVELOPER TOOLS -> AUDIT (DEVKIT) -->
+          <section id="page-audit-logs" class="page">
+            <div class="page-header">
+              <div>
+                <h1 class="page-title">Developer Tools · Audit</h1>
+                <p class="page-subtitle">HMAC-capable webhook receiver (<code>POST /api/devkit/webhooks/flagsmith</code>), governance records, and Flagsmith audit REST feed.</p>
+              </div>
+              <div class="btn-group">
+                <span id="audit-auth-pill" class="pill pill-neutral">Auth Status…</span>
+                <button id="btn-test-webhook" class="btn btn-secondary btn-sm">Send Sample Webhook</button>
+                <button id="btn-refresh-audit" class="btn btn-primary btn-sm">Refresh</button>
+              </div>
+            </div>
+
+            <div class="status-strip" id="audit-status-strip">
+              <div class="status-cell"><span class="cell-label">Webhook Endpoint</span><span class="cell-value mono">/api/devkit/webhooks/flagsmith</span></div>
+              <div class="status-cell"><span class="cell-label">Authentication</span><span id="audit-auth-strip-val" class="cell-value">Checking…</span></div>
+              <div class="status-cell"><span class="cell-label">Recorded Events</span><span id="audit-event-count" class="cell-value mono">0</span></div>
+              <div class="status-cell"><span class="cell-label">Production Audit</span><span class="cell-value">Read-Only Inspection</span></div>
+            </div>
+
+            <div id="devkit-ssrf-note" class="notice-banner mt-12">Loading audit telemetry configuration…</div>
+
+            <div id="devkit-audit-feed" class="timeline-list mt-16">
+              <div class="empty-box">Loading audit timeline…</div>
+            </div>
+          </section>
+
+          <!-- 8. AGENT SKILL (TRACK 4) -->
+          <section id="page-agent-skill" class="page">
+            <div class="page-header">
+              <div>
+                <h1 class="page-title">Agent Skill · <code id="skill-title-code">flagsmith-release-guardian</code></h1>
+                <p id="skill-subtitle" class="page-subtitle">Loading Agent Skills specification metadata…</p>
+              </div>
+              <span id="skill-status-pill" class="pill pill-success">Repository Skill · Spec Validated</span>
+            </div>
+
+            <div class="status-strip" id="skill-meta-strip">
+              <div class="status-cell"><span class="cell-label">Name</span><span id="sk-name" class="cell-value mono">—</span></div>
+              <div class="status-cell"><span class="cell-label">Version</span><span id="sk-version" class="cell-value mono">—</span></div>
+              <div class="status-cell"><span class="cell-label">License</span><span id="sk-license" class="cell-value mono">—</span></div>
+              <div class="status-cell"><span class="cell-label">Manifest Size</span><span id="sk-lines" class="cell-value mono">—</span></div>
+            </div>
+
+            <div class="notice-banner mt-16">
+              <strong>Packaging Scope:</strong> This Agent Skill is authored and validated in the project repository (<code>skills/flagsmith-release-guardian/</code>) per <code>agentskills.io/specification</code>. It is ready for agent adoption and is not pre-installed into external host IDEs unless copied or linked there.
+            </div>
+
+            <div class="grid-2 mt-16">
+              <section class="surface-card">
+                <div class="card-head">
+                  <div>
+                    <h2 class="card-title">Skill Directory Structure</h2>
+                    <p id="sk-compat" class="card-desc">Checking bundled files…</p>
+                  </div>
+                </div>
+                <div id="skill-files-list" class="diag-list mt-12">
+                  <div class="empty-box">Loading skill files…</div>
+                </div>
+              </section>
+
+              <section class="surface-card">
+                <div class="card-head">
+                  <div>
+                    <h2 class="card-title">Core Safety Rules &amp; CLI Workflow</h2>
+                    <p class="card-desc">Progressive disclosure across <code>SKILL.md</code>, references &amp; scripts</p>
+                  </div>
+                </div>
+                <ol class="workflow-list mt-12">
+                  <li><strong>Immutable Production:</strong> Never mutate or delete flags in <code>Production</code>, even with human approval.</li>
+                  <li><strong>Pre-Flight:</strong> Run <code>node skills/flagsmith-release-guardian/scripts/preflight.mjs</code>.</li>
+                  <li><strong>Create &amp; Instrument:</strong> Keep <code>"control"</code> baseline, add keyed variants, tag <code>real_user</code> vs <code>simulated</code>.</li>
+                  <li><strong>7-Gate Decision:</strong> Require <code>status=running</code>, <code>&ge;30</code> / arm, <code>&ge;90%</code> win prob, positive lift, and <code>0</code> errors; otherwise <code>HOLD_AND_COLLECT_DATA</code>.</li>
+                  <li><strong>Post-Completion Eval:</strong> Verify via <code>flagsmith flag get</code> and <code>flagsmith eval --identity stable_smoke_user_01</code>.</li>
+                  <li><strong>5-Gate Cleanup:</strong> Run <code>scripts/scan-stale-flags.mjs</code> across <code>apps/</code>, <code>packages/</code>, <code>scripts/</code>, verify Dev/Prod &amp; tests, obtain approval.</li>
+                </ol>
+              </section>
+            </div>
+
+            <section class="surface-card mt-16">
+              <h2 class="card-title">Featured Verified Flagsmith Go CLI v2 Command</h2>
+              <p class="card-desc">Exact command from <code>references/safety-checklist.md</code> and <code>references/cli-cheatsheet.md</code> (verified by <code>npm run test:skill</code>).</p>
+              <div class="code-card mt-12">
+                <div class="code-card-head">
+                  <span class="mono">flagsmith-cli · Development evaluation</span>
+                  <button type="button" class="copy-btn" data-copy-target="skill-cmd-eval">Copy</button>
+                </div>
+                <div id="skill-cmd-eval" class="code-block">
+                  <div>flagsmith eval checkout_experience \</div>
+                  <div>  --api-url http://localhost:8000 \</div>
+                  <div>  --sdk-api-url http://localhost:8000 \</div>
+                  <div>  -p &quot;$FLAGSMITH_PROJECT_ID&quot; \</div>
+                  <div>  -e &quot;$FLAGSMITH_DEV_ENVIRONMENT_KEY&quot; \</div>
+                  <div>  --identity stable_smoke_user_01 \</div>
+                  <div>  --json</div>
+                </div>
+              </div>
+              <p class="muted mt-8"><strong>What this verifies:</strong> Evaluates live Development flag resolution for a stable test identity (<code>stable_smoke_user_01</code>) directly against self-hosted Flagsmith&apos;s SDK API, confirming <code>enabled</code>, resolved <code>value</code>/<code>variant</code>, and split reason without modifying Production.</p>
+              <div class="code-card mt-12">
+                <div class="code-card-head">
+                  <span class="mono">powershell · Auth env &amp; verification suites</span>
+                  <button type="button" class="copy-btn" data-copy-target="skill-cmd-suites">Copy</button>
+                </div>
+                <div id="skill-cmd-suites" class="code-block">
+                  <div># Host-scoped auth required for manual CLI calls against localhost:8000</div>
+                  <div>FLAGSMITH_API_KEY_localhost_8000=&lt;org_api_key&gt;</div>
+                  <div># Full non-mutating verification suites</div>
+                  <div>npm.cmd run typecheck; npm.cmd run test:console; npm.cmd run test:validation; npm.cmd run test:webhook; npm.cmd run test:scanner; npm.cmd run test:skill</div>
+                </div>
+              </div>
+            </section>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Human Approval Confirmation Modal -->
+    <div id="approval-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h2 id="modal-title" class="card-title">Confirm Development Mutation</h2>
+          <button id="modal-close" class="icon-btn" aria-label="Close dialog">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="modal-warning">
+            <strong>Production Safety Lock:</strong> This action executes strictly in <code>Development</code>. <code>Production</code> is permanently locked and cannot be mutated.
+          </div>
+          <div class="modal-summary-grid">
+            <div><span class="cell-label">Action</span><strong id="modal-action">—</strong></div>
+            <div><span class="cell-label">Target Environment</span><strong id="modal-env">Development</strong></div>
+            <div><span class="cell-label">Feature / Experiment</span><strong id="modal-feature" class="mono">—</strong></div>
+          </div>
+          <div class="mt-12">
+            <div class="cell-label">Why this was recommended</div>
+            <p id="modal-reason" class="muted"></p>
+          </div>
+          <div class="mt-12">
+            <div class="cell-label">What will change</div>
+            <div id="modal-commands" class="code-block mt-8"></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="modal-cancel" class="btn btn-secondary btn-sm">Cancel</button>
+          <button id="modal-confirm" class="btn btn-approve btn-sm">Confirm &amp; Execute in Development</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

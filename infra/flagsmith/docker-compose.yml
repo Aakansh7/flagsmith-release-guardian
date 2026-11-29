@@ -1,0 +1,68 @@
+services:
+  postgres:
+    image: postgres:15.5-alpine
+    container_name: flagsmith_postgres
+    environment:
+      POSTGRES_PASSWORD: ${FLAGSMITH_POSTGRES_PASSWORD:-flagsmith_local_pass}
+      POSTGRES_DB: flagsmith
+    ports:
+      - "5432:5432"
+    volumes:
+      - flagsmith_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -d flagsmith -U postgres"]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+      start_period: 20s
+
+  migrate-db:
+    image: flagsmith/flagsmith:latest
+    container_name: flagsmith_migrate
+    environment:
+      DATABASE_URL: postgresql://postgres:${FLAGSMITH_POSTGRES_PASSWORD:-flagsmith_local_pass}@postgres:5432/flagsmith
+      USE_POSTGRES_FOR_ANALYTICS: "true"
+      EXPERIMENTATION_ENABLED: "true"
+      DJANGO_SECRET_KEY: ${FLAGSMITH_DJANGO_SECRET_KEY:-local-dev-secret-change-me}
+    command: migrate
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  flagsmith:
+    image: flagsmith/flagsmith:latest
+    container_name: flagsmith_app
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://postgres:${FLAGSMITH_POSTGRES_PASSWORD:-flagsmith_local_pass}@postgres:5432/flagsmith
+      USE_POSTGRES_FOR_ANALYTICS: "true"
+      EXPERIMENTATION_ENABLED: "true"
+      ENVIRONMENT: production
+      DJANGO_ALLOWED_HOSTS: "*"
+      FLAGSMITH_DOMAIN: localhost:8000
+      DJANGO_SECRET_KEY: ${FLAGSMITH_DJANGO_SECRET_KEY:-local-dev-secret-change-me}
+      TASK_RUN_METHOD: TASK_PROCESSOR
+    depends_on:
+      migrate-db:
+        condition: service_completed_successfully
+
+  flagsmith_processor:
+    image: flagsmith/flagsmith:latest
+    container_name: flagsmith_task_processor
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://postgres:${FLAGSMITH_POSTGRES_PASSWORD:-flagsmith_local_pass}@postgres:5432/flagsmith
+      USE_POSTGRES_FOR_ANALYTICS: "true"
+      EXPERIMENTATION_ENABLED: "true"
+      DJANGO_SECRET_KEY: ${FLAGSMITH_DJANGO_SECRET_KEY:-local-dev-secret-change-me}
+    command: run-task-processor
+    depends_on:
+      migrate-db:
+        condition: service_completed_successfully
+      flagsmith:
+        condition: service_healthy
+
+volumes:
+  flagsmith_pgdata:
